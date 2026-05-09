@@ -1,0 +1,6 @@
+{
+  "name": "SiNila MTs - Sistem Nilai K13",
+  "description": "Aplikasi manajemen data siswa, kelas, mata pelajaran, dan penilaian Kurikulum 2013 untuk jenjang MTs dengan fitur backup data dan analisis otomatis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

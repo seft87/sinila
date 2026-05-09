@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Students
+    match /students/{studentId} {
+      allow read: if isSignedIn();
+      allow create: if isEmailVerified() 
+        && incoming().name is string 
+        && incoming().nisn is string 
+        && incoming().classId is string;
+      allow update: if isEmailVerified()
+        && incoming().name is string
+        && incoming().classId is string;
+      allow delete: if isEmailVerified();
+    }
+
+    // Subjects
+    match /subjects/{subjectId} {
+      allow read: if isSignedIn();
+      allow write: if isEmailVerified();
+    }
+
+    // Classes
+    match /classes/{classId} {
+      allow read: if isSignedIn();
+      allow write: if isEmailVerified();
+    }
+
+    // Grades
+    match /grades/{gradeId} {
+      allow read: if isSignedIn();
+      allow create: if isEmailVerified()
+        && incoming().studentId is string
+        && incoming().subjectId is string
+        && incoming().semester is number
+        && incoming().academicYear is string;
+      allow update: if isEmailVerified()
+        && incoming().studentId == existing().studentId;
+      allow delete: if isEmailVerified();
+    }
+  }
+}

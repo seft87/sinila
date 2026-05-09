@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Represents a student in the MTs",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the student" },
+        "nisn": { "type": "string", "description": "National Student ID Number" },
+        "classId": { "type": "string", "description": "Reference to the class" },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "nisn", "classId"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "A school subject (e.g., Matematika, Fiqh)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "kkmKnowledge": { "type": "number", "description": "Minimum score for knowledge" },
+        "kkmSkill": { "type": "number", "description": "Minimum score for skill" },
+        "category": { "type": "string", "enum": ["Umum", "Agama", "Muatan Lokal"] }
+      },
+      "required": ["name", "kkmKnowledge", "kkmSkill"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "A student's grade for a specific subject and semester",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "semester": { "type": "number", "enum": [1, 2] },
+        "academicYear": { "type": "string", "description": "e.g., 2023/2024" },
+        "knowledge": {
+          "type": "object",
+          "properties": {
+            "harian": { "type": "number" },
+            "pts": { "type": "number" },
+            "asat": { "type": "number" },
+            "average": { "type": "number" },
+            "predicate": { "type": "string" }
+          }
+        },
+        "skill": {
+          "type": "object",
+          "properties": {
+            "score": { "type": "number" },
+            "predicate": { "type": "string" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "subjectId", "semester", "academicYear"]
+    },
+    "Class": {
+      "title": "Class",
+      "description": "A classroom group (e.g., Kelas 7A)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "gradeLevel": { "type": "number", "enum": [7, 8, 9] },
+        "academicYear": { "type": "string" }
+      },
+      "required": ["name", "academicYear"]
+    }
+  },
+  "firestore": {
+    "students": { "schema": "Student", "description": "Collection of students" },
+    "subjects": { "schema": "Subject", "description": "Collection of subjects" },
+    "grades": { "schema": "Grade", "description": "Collection of grades" },
+    "classes": { "schema": "Class", "description": "Collection of classes" }
+  }
+}
